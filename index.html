@@ -23,9 +23,9 @@
   <div class="hero-shade"></div>
   <nav>
     <a href="#compare">Then and now</a>
+    <a href="#new">New</a>
     <a href="#wanted">Wanted</a>
     <a href="#maps">Maps</a>
-    <a href="#news">Devlog</a>
     <a href="#faq">FAQ</a>
   </nav>
   <div class="hero-copy">
@@ -51,11 +51,6 @@
   <a class="button" href="https://ko-fi.com/johnniee91" target="_blank" rel="noopener">&#9749; Tip me on Ko-fi</a>
 </aside>
 
-<section id="trailer" hidden>
-  <h2>Trailer</h2>
-  <button class="trailer" type="button">Play trailer<small>Loads from YouTube when you press it</small></button>
-</section>
-
 <section id="compare">
   <h2>2001 <em>vs</em> now</h2>
   <p class="lead">Drag to compare the same spot in Classic and Remastered. Both looks are in the game.</p>
@@ -69,9 +64,21 @@
   </figure>
 </section>
 
+<section id="faces">
+  <h2>Same rednecks, <em>new faces</em></h2>
+  <p class="lead">Drag across each one.</p>
+  <div class="faces"></div>
+</section>
+
+<section id="arsenal">
+  <h2>Rebuilt arsenal</h2>
+  <p class="lead">All twelve guns have been rebuilt with working parts, reloads and sights. Here are six.</p>
+  <div class="guns"></div>
+</section>
+
 <section id="wanted">
   <h2>Wanted</h2>
-  <p class="lead">Twelve rednecks. Identities under wraps. They come out one at a time.</p>
+  <p class="lead">Twelve rednecks. Most are still keeping their heads down.</p>
   <div class="regions"></div>
 </section>
 
@@ -80,31 +87,55 @@
   <div class="maps"></div>
 </section>
 
-<section id="features">
-  <h2>What's new</h2>
+<section id="new">
+  <h2>New <em>since 2001</em></h2>
+  <p class="lead">None of this was in the original game. It is still being built, so expect rough edges.</p>
   <ul class="cards">
-    <li><h3>Hunters get an entrance</h3><p>The camera moves in, the music starts, the name hits the screen and the hunter has something to say.</p></li>
-    <li><h3>Remastered cast</h3><p>Bambo and the hunters rebuilt as new models, weapons in hand.</p></li>
-    <li><h3>Rebuilt maps</h3><p>New terrain, trees, water, weather and light across four states.</p></li>
-    <li><h3>Two looks</h3><p>Prefer 2001? Switch to Classic for the original models and maps.</p></li>
-    <li><h3>A new launcher</h3><p>Profiles, settings and a trophy wall that fills as you bag hunters.</p></li>
-    <li><h3>Built in Godot 4</h3><p>A port to a modern engine, made for Windows.</p></li>
+    <li>
+      <video data-clip="beaver" muted loop playsinline preload="none" poster="assets/clip_beaver.webp" aria-label="A beaver in a hard hat standing on his dam"></video>
+      <div><span class="state playable">Playable</span><h3>The Idaho beaver</h3><p>He has a dam, a hard hat and strong opinions about trespassers.</p></div>
+    </li>
+    <li>
+      <video data-clip="bike" muted loop playsinline preload="none" poster="assets/clip_bike.webp" aria-label="Bambo riding a motorcycle through snow"></video>
+      <div><span class="state wip">In progress</span><h3>A motorcycle</h3><p>Ride it across Wisconsin and shoot from the saddle.</p></div>
+    </li>
+    <li>
+      <video data-clip="drone" muted loop playsinline preload="none" poster="assets/clip_drone.webp" aria-label="A small drone flying over a meadow"></video>
+      <div><span class="state wip">In progress</span><h3>Recon drone</h3><p>Put on the pilot glasses and scout from the air.</p></div>
+    </li>
+    <li>
+      <video data-clip="intro" muted loop playsinline preload="none" poster="assets/clip_intro.webp" aria-label="A hunter introduced with a cinematic camera"></video>
+      <div><span class="state wip">In progress</span><h3>Hunters get an entrance</h3><p>The camera moves in, the music starts, the name hits the screen and the hunter has something to say.</p></div>
+    </li>
+    <li>
+      <video data-clip="dive" muted loop playsinline preload="none" poster="assets/clip_dive.webp" aria-label="Bambo diving while firing in slow motion"></video>
+      <div><span class="state wip">In progress</span><h3>Dives, rolls and bullet time</h3><p>Max Payne-style moves for a deer with a grudge.</p></div>
+    </li>
+    <li>
+      <div><span class="state wip">In progress</span><h3>Smarter hunters</h3><p>They take cover, peek out to shoot and close in as a team.</p></div>
+    </li>
+    <li>
+      <div><span class="state wip">In progress</span><h3>Camera modes</h3><p>Four ways to hunt, including first person with visible arms.</p></div>
+    </li>
+    <li>
+      <div><span class="state wip">In progress</span><h3>Better combat effects</h3><p>Impacts, ricochets, muzzle flash, smoke and spent casings.</p></div>
+    </li>
+    <li>
+      <div><span class="state playable">Playable</span><h3>Two looks and a new launcher</h3><p>Switch between 2001 and remastered, with profiles, settings and a trophy wall that fills as you hunt.</p></div>
+    </li>
   </ul>
 </section>
 
-<section id="news">
-  <h2>Devlog and roadmap</h2>
-  <ol class="log">
-    <li><time datetime="2026-12-29">December 2026</time><h3>The teaser goes up</h3><p>Launcher, cinematic hunter intros and the first Windows test builds.</p></li>
-    <li><time>Next</time><h3>Playtesting</h3><p>Hunting every map, fixing what breaks, tuning how it feels.</p></li>
-    <li><time>Later</time><h3>Trailer and hunter reveals</h3><p>No release date yet. It's done when it's done.</p></li>
-  </ol>
+<section id="loading">
+  <h2>Loading screens, <em>now in 3D</em></h2>
+  <p class="lead">The 2001 loading jokes, rebuilt as live 3D scenes.</p>
+  <div class="loading"></div>
 </section>
 
 <section id="faq">
   <h2>FAQ</h2>
   <details><summary>Is this official?</summary><p>No. It is an unofficial fan project, not affiliated with or endorsed by the makers or owners of Deer Avenger.</p></details>
-  <details><summary>Can I download it?</summary><p>Not yet. This page is a teaser and hosts no game files.</p></details>
+  <details><summary>Can I download it?</summary><p>No. This page hosts no game files.</p></details>
   <details><summary>Is it for sale?</summary><p>No. Nothing is sold. Ko-fi tips are optional and give you nothing extra in the game.</p></details>
   <details><summary>Why "Reslopified"?</summary><p>Because a 2001 redneck-hunting comedy does not deserve a solemn word like "remastered".</p></details>
   <details><summary>Was AI used?</summary><p>Yes. AI tools helped with code, 3D models and artwork, alongside openly licensed assets credited on the <a href="credits.html">credits page</a>.</p></details>
@@ -119,6 +150,7 @@
 </footer>
 
 <script src="assets/wanted.js"></script>
+<script src="assets/loading.js"></script>
 <script src="site.js"></script>
 </body>
 </html>

@@ -4,7 +4,7 @@ window.WANTED = [
   "hunters": [
    {
     "image": "assets/hunter_01.webp",
-    "name": ""
+    "name": "Travis"
    },
    {
     "image": "assets/hunter_02.webp",
@@ -42,7 +42,7 @@ window.WANTED = [
    },
    {
     "image": "assets/hunter_08.webp",
-    "name": ""
+    "name": "Sir Winston"
    },
    {
     "image": "assets/hunter_09.webp",
@@ -63,7 +63,7 @@ window.WANTED = [
    },
    {
     "image": "assets/hunter_12.webp",
-    "name": ""
+    "name": "El Nacho"
    }
   ]
  }

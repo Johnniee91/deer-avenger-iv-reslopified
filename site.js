@@ -1,5 +1,3 @@
-// Put a YouTube video id here to show the trailer section.
-const TRAILER_ID = "";
 
 const MAPS = [
   { id: "westvirginia", name: "West Virginia", place: "Caribou Creek" },
@@ -16,20 +14,33 @@ const el = (tag, props = {}, ...children) => {
 const press = (group, chosen) => group.forEach((b) => b.setAttribute("aria-pressed", String(b === chosen)));
 
 // Trailer: nothing is requested from YouTube until the button is pressed.
-if (TRAILER_ID) {
-  const section = document.getElementById("trailer");
-  section.hidden = false;
-  section.querySelector("button").addEventListener("click", (event) => {
-    event.currentTarget.replaceWith(el("iframe", {
-      src: "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(TRAILER_ID) + "?autoplay=1",
-      title: "Trailer", allow: "autoplay; fullscreen; encrypted-media",
-    }));
-  });
-}
+// Classic / Remastered sliders.
+const drag = (slider) => slider.querySelector("input").addEventListener("input", (e) => slider.style.setProperty("--split", e.target.value + "%"));
+const slider = document.querySelector("#compare .slider");
+drag(slider);
 
-// Classic / Remastered slider.
-const slider = document.querySelector(".slider");
-slider.querySelector("input").addEventListener("input", (e) => slider.style.setProperty("--split", e.target.value + "%"));
+// Character before-and-afters. Only Bambo and revealed hunters are published.
+const FACES = [["bambo", "Bambo"], ["travis", "Travis"], ["sirWinston", "Sir Winston"], ["elNacho", "El Nacho"]];
+document.querySelector(".faces").append(...FACES.map(([id, name]) => {
+  const figure = el("figure", { className: "slider portrait" },
+    el("img", { className: "after", src: `assets/face_${id}_new.webp`, alt: `${name}, remastered`, loading: "lazy" }),
+    el("img", { className: "before", src: `assets/face_${id}_old.webp`, alt: `${name} in 2001`, loading: "lazy" }),
+    el("span", { className: "handle", ariaHidden: "true" }),
+    el("input", { type: "range", min: 0, max: 100, value: 50, ariaLabel: `Compare ${name}, 2001 and now` }));
+  drag(figure);
+  return el("div", {}, figure, el("h3", { textContent: name }));
+}));
+
+// Guns, then and now.
+const GUNS = [["handgun1", "Pistol"], ["handgun2", "Revolver"], ["shotgun2", "Camo shotgun"], ["rifle1", "Bolt-action rifle"], ["autorifle2", "Assault rifle"], ["crossbow", "Crossbow"]];
+document.querySelector(".guns").append(...GUNS.map(([id, name]) => el("article", {},
+  el("h3", { textContent: name }),
+  ...[["old", "2001"], ["new", "Now"]].map(([age, label]) => el("figure", { className: age },
+    el("img", { src: `assets/gun_${id}_${age}.webp`, alt: `${name}, ${label}`, loading: "lazy" }),
+    el("figcaption", { textContent: label }))))));
+
+document.querySelector(".loading").append(...window.LOADING.map((id) => el("img", { src: `assets/${id}.webp`, alt: "A 3D loading screen scene", loading: "lazy" })));
+
 const tabs = MAPS.map((map) => {
   const tab = el("button", { type: "button", textContent: map.name });
   tab.addEventListener("click", () => {
@@ -52,19 +63,26 @@ document.querySelector(".regions").append(...window.WANTED.map((region) => {
       el("b", { textContent: h.name || "???" })))));
 }));
 
-// Map gallery.
+// Map flyovers. A video loads and plays only while it is on screen.
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const watcher = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting }) => {
+  if (isIntersecting) target.play().catch(() => { target.controls = true; });
+  else target.pause();
+}), { threshold: 0.35 });
 document.querySelector(".maps").append(...MAPS.map((map) => {
-  const shot = (i) => `assets/map_${map.id}_${i}.webp`;
-  const main = el("img", { src: shot(1), alt: `${map.name}: ${map.place}`, loading: "lazy" });
-  const thumbs = [1, 2, 3].map((i) => {
-    const b = el("button", { type: "button", ariaLabel: `${map.name} view ${i}` }, el("img", { src: shot(i), alt: "", loading: "lazy" }));
-    b.addEventListener("click", () => { main.src = shot(i); press(thumbs, b); });
-    return b;
-  });
-  press(thumbs, thumbs[0]);
-  return el("article", { className: "map" }, main, el("h3", { textContent: map.name }), el("p", { textContent: map.place }),
-    el("div", { className: "thumbs" }, ...thumbs));
+  const video = el("video", { muted: true, loop: true, playsInline: true, preload: "none",
+    poster: `assets/fly_${map.id}.webp`, src: `assets/fly_${map.id}.mp4`,
+    ariaLabel: `Camera flight over ${map.place}, ${map.name}` });
+  video.muted = true;
+  return el("article", { className: "map" }, video, el("h3", { textContent: map.name }), el("p", { textContent: map.place }));
 }));
+
+document.querySelectorAll("video").forEach((video) => {
+  if (video.dataset.clip) video.src = `assets/clip_${video.dataset.clip}.mp4`;
+  video.muted = true;
+  if (still) video.controls = true;
+  else watcher.observe(video);
+});
 
 // Gentle parallax in the hero.
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
