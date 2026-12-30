@@ -71,9 +71,30 @@
 </section>
 
 <section id="arsenal">
-  <h2>Rebuilt arsenal</h2>
-  <p class="lead">All twelve guns have been rebuilt with working parts, reloads and sights. Here are six.</p>
-  <div class="guns"></div>
+  <h2>Rebuilt <em>arsenal</em></h2>
+  <p class="lead">All twelve guns, rebuilt with working parts, reloads and sights. Pick one and watch it fire, reload and come apart.</p>
+  <div class="armoury">
+    <div class="tabs gun-tabs" role="group" aria-label="Choose a gun"></div>
+    <div class="bench">
+      <video class="gun-film" muted loop playsinline preload="none"></video>
+      <div class="gun-apart" hidden>
+        <img alt="">
+        <ul class="callouts"></ul>
+      </div>
+      <figure class="slider gun-compare" hidden>
+        <img class="after" alt="">
+        <img class="before" alt="">
+        <span class="label old">2001</span><span class="label new">Now</span>
+        <span class="handle" aria-hidden="true"></span>
+        <input type="range" min="0" max="100" value="50" aria-label="Drag between the 2001 gun and the new one">
+      </figure>
+    </div>
+    <div class="modes" role="group" aria-label="Choose a view">
+      <button type="button" data-mode="film" aria-pressed="true">In action</button>
+      <button type="button" data-mode="apart" aria-pressed="false">Exploded view</button>
+      <button type="button" data-mode="compare" aria-pressed="false">2001 vs now</button>
+    </div>
+  </div>
 </section>
 
 <section id="wanted">
@@ -151,6 +172,7 @@
 
 <script src="assets/wanted.js"></script>
 <script src="assets/loading.js"></script>
+<script src="assets/guns.js"></script>
 <script src="site.js"></script>
 </body>
 </html>
