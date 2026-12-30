@@ -110,7 +110,9 @@ const modes = [...armoury.querySelectorAll(".modes button")];
 modes.forEach((button) => button.addEventListener("click", () => { mode = button.dataset.mode; choose(modes, button); showGun(); }));
 showGun();
 
-document.querySelector(".loading").append(...window.LOADING.map((id) => el("img", { src: `assets/${id}.webp`, alt: "A 3D loading screen scene", loading: "lazy" })));
+document.querySelector(".loading").append(...window.LOADING.map((id) => el("video", {
+  src: `assets/${id}.mp4`, poster: `assets/${id}.webp`, muted: true, loop: true, playsInline: true, preload: "none",
+  ariaLabel: "An animated 3D loading screen" })));
 
 const tabs = MAPS.map((map) => {
   const tab = el("button", { type: "button", textContent: map.name });
@@ -148,7 +150,7 @@ document.querySelector(".maps").append(...MAPS.map((map) => {
   return el("article", { className: "map" }, video, el("h3", { textContent: map.name }), el("p", { textContent: map.place }));
 }));
 
-document.querySelectorAll(".maps video, video[data-clip]").forEach((video) => {
+document.querySelectorAll(".maps video, video[data-clip], .loading video").forEach((video) => {
   if (video.dataset.clip) video.src = `assets/clip_${video.dataset.clip}.mp4`;
   video.muted = true;
   if (still) video.controls = true;

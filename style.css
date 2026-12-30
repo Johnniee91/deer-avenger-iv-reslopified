@@ -86,6 +86,7 @@ section { max-width: 76rem; margin: 0 auto; padding: 4.5rem 1.2rem; }
 .modes { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .8rem; justify-content: center; }
 .modes button { font: italic 700 1.05rem "Chakra Petch", sans-serif; text-transform: uppercase; background: var(--ink); color: var(--bone); border: 2px solid var(--slime); padding: .45rem 1.1rem; cursor: pointer; }
 .modes button[aria-pressed="true"] { background: var(--slime); color: var(--ink); }
+.loading video { width: 100%; aspect-ratio: 16/9; }
 .loading { display: grid; grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr)); gap: 1rem; }
 .cards p { color: var(--muted); }
 details { background: var(--panel); margin-top: .5rem; padding: .9rem 1.2rem; }
